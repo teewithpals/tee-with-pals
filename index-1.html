@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tee with Pals — Tea &amp; Biscuits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF5EC;
+    --tea-brown: #4A3324;
+    --terracotta: #C97A4A;
+    --leaf: #7C8E5C;
+    --ink: #2B2118;
+    --line: #E3D5C2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Work Sans', sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: var(--tea-brown);
+    letter-spacing: -0.01em;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+  }
+
+  header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--tea-brown);
+  }
+
+  .logo span { color: var(--terracotta); }
+
+  nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  nav a {
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+
+  nav a:hover, nav a:focus-visible {
+    color: var(--terracotta);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 90px 0 80px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero .eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .hero p.lead {
+    font-size: 1.05rem;
+    max-width: 460px;
+    color: #5a4d3f;
+    margin-bottom: 30px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--terracotta);
+    color: #fff;
+    padding: 13px 30px;
+    border-radius: 2px;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn:hover, .btn:focus-visible {
+    background: var(--tea-brown);
+  }
+
+  /* Signature steaming cup illustration */
+  .cup-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cup-illustration svg {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+  }
+
+  .steam-path {
+    stroke: var(--leaf);
+    stroke-width: 2.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-dasharray: 60;
+    stroke-dashoffset: 0;
+    animation: rise 4s ease-in-out infinite;
+    opacity: 0.75;
+  }
+
+  .steam-path.delay {
+    animation-delay: 1.3s;
+  }
+
+  @keyframes rise {
+    0%   { stroke-dashoffset: 60; opacity: 0; }
+    20%  { opacity: 0.75; }
+    70%  { opacity: 0.5; }
+    100% { stroke-dashoffset: 0; opacity: 0; transform: translateY(-14px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .steam-path { animation: none; opacity: 0.5; }
+  }
+
+  /* Section structure */
+  section {
+    padding: 70px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-head {
+    margin-bottom: 40px;
+  }
+
+  .section-head .eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  }
+
+  /* Products */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .product-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 32px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .product-card:hover {
+    border-color: var(--terracotta);
+    transform: translateY(-3px);
+  }
+
+  .product-card .mark {
+    font-family: 'Fraunces', serif;
+    font-size: 0.85rem;
+    color: var(--terracotta);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .product-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+
+  .product-card p {
+    color: #5a4d3f;
+    font-size: 0.95rem;
+  }
+
+  .price-list {
+    list-style: none;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+  }
+
+  .price-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    padding: 5px 0;
+    color: var(--ink);
+  }
+
+  .price-list li span:last-child {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: var(--terracotta);
+  }
+
+  /* About */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .about p {
+    color: #5a4d3f;
+    margin-bottom: 16px;
+  }
+
+  .about .quote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--tea-brown);
+    border-left: 3px solid var(--terracotta);
+    padding-left: 20px;
+    line-height: 1.5;
+  }
+
+  /* Visit / location */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+
+  .info-row span:first-child {
+    color: var(--leaf);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  .map-frame {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    border: 1px solid var(--line);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--leaf);
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 24px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--tea-brown);
+    color: var(--cream);
+    padding: 40px 0;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  footer .logo {
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  footer .logo span { color: #E3A06D; }
+
+  footer p {
+    color: #c9b8a4;
+    margin-top: 6px;
+  }
+
+  /* Responsive */
+  @media (max-width: 760px) {
+    .hero, .about, .visit-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero { padding: 50px 0 50px; gap: 32px; }
+    .hero-text { order: 1; }
+    .cup-illustration { order: 0; max-width: 200px; margin: 0 auto; }
+    .products { grid-template-columns: 1fr; }
+    nav ul { gap: 16px; }
+    nav a { font-size: 0.78rem; }
+    section { padding: 50px 0; }
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Tee with <span>Pals</span></div>
+    <nav>
+      <ul>
+        <li><a href="#products">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="border-top:none;">
+    <div class="hero-text">
+      <div class="eyebrow">Village Satui · Murshidabad · West Bengal</div>
+      <h1>Hot tea, fresh biscuits, made the way home does it.</h1>
+      <p class="lead">A small corner shop pouring strong, well-brewed tea and serving warm biscuits straight from the tin — every single day.</p>
+      <a href="#visit" class="btn">Find Us</a>
+    </div>
+    <div class="cup-illustration">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a steaming cup of tea">
+        <!-- Steam -->
+        <path class="steam-path" d="M85 70 C 95 60, 75 50, 85 40" />
+        <path class="steam-path delay" d="M115 70 C 125 60, 105 50, 115 40" />
+        <!-- Saucer -->
+        <ellipse cx="100" cy="150" rx="65" ry="10" fill="#E3D5C2"/>
+        <!-- Cup body -->
+        <path d="M55 90 H145 L138 145 C137 150 133 153 128 153 H72 C67 153 63 150 62 145 L55 90 Z" fill="#4A3324"/>
+        <!-- Tea surface -->
+        <ellipse cx="100" cy="92" rx="45" ry="7" fill="#C97A4A"/>
+        <!-- Handle -->
+        <path d="M145 100 C 168 100, 168 132, 145 132" stroke="#4A3324" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">On the Menu</span>
+        <h2>Tea &amp; Biscuits</h2>
+      </div>
+      <div class="products">
+        <div class="product-card">
+          <span class="mark">Brewed Fresh</span>
+          <h3>Garam Cha</h3>
+          <p>Strong, milky tea brewed the traditional way over a slow flame — served hot in small glasses, just like at home.</p>
+          <ul class="price-list">
+            <li><span>50 ml</span><span>₹5</span></li>
+            <li><span>100 ml</span><span>₹10</span></li>
+          </ul>
+        </div>
+        <div class="product-card">
+          <span class="mark">Baked Daily</span>
+          <h3>Biscuits</h3>
+          <p>A simple selection of crisp, lightly sweet biscuits — perfect for dipping, sold loose or by the packet.</p>
+          <ul class="price-list">
+            <li><span>Small</span><span>₹2.5</span></li>
+            <li><span>Medium</span><span>₹5</span></li>
+            <li><span>Large</span><span>₹10</span></li>
+          </ul>
+        </div>
+        <div class="product-card">
+          <span class="mark">Local Favourite</span>
+          <h3>Special Cha</h3>
+          <p>An extra-strong, extra-sweet version for those who like their tea with a bit more kick.</p>
+        </div>
+        <div class="product-card">
+          <span class="mark">Take Home</span>
+          <h3>Biscuit Packets</h3>
+          <p>Sealed packets of our everyday biscuits, ready to take home or share with family and neighbours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <span class="eyebrow">Our Story</span>
+        <h2 style="margin-bottom:18px;">A small shop, a steady kettle</h2>
+        <p>Tee with Pals has been serving the village with simple, honest tea and biscuits — the kind of place where regulars stop by every morning and everyone is treated like family.</p>
+        <p>No frills, no fuss — just a hot cup of tea, a good biscuit, and a place to sit for a few minutes.</p>
+      </div>
+      <div class="quote">
+        "Come for the tea, stay for the conversation."
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <span class="eyebrow">Find Us</span>
+        <h2 style="margin-bottom:20px;">Visit the Shop</h2>
+        <div class="info-row"><span>Shop</span><span>Tee with Pals</span></div>
+        <div class="info-row"><span>Village</span><span>Satui</span></div>
+        <div class="info-row"><span>District</span><span>Murshidabad</span></div>
+        <div class="info-row"><span>State</span><span>West Bengal</span></div>
+        <div class="info-row"><span>Country</span><span>India</span></div>
+        <div class="info-row"><span>Hours</span><span>Daily, 9am–12pm &amp; 5pm–9pm</span></div>
+        <div class="info-row"><span>Phone</span><span><a href="tel:+918436426853">+91 84364 26853</a></span></div>
+      </div>
+      <div class="map-frame">
+        Map placeholder — add a Google Maps embed or location photo here.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">Tee with <span>Pals</span></div>
+  <p>Vill. Satui, Dist. Murshidabad, West Bengal, India</p>
+</footer>
+
+</body>
+</html>
